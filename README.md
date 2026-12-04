@@ -12,6 +12,7 @@ For each URL, the scanner:
    - Kendo/Telerik asset paths that contain a version, e.g. `https://kendo.cdn.telerik.com/2024.3.806/js/kendo.all.min.js`
    - npm package references, e.g. `@progress/kendo-angular-grid@16.4.0`
    - Version banners, e.g. `Kendo UI v2024.3.806` or `Telerik UI for ASP.NET Core v2024.3.806`
+   - Telerik UI for ASP.NET AJAX: the `Telerik.Web.UI, Version=2026.3.812.462` assembly name in script URLs (also when URL-encoded), and the `<!-- 2026.3.812.462 -->` comment these controls add to the page. The last number is the .NET build Telerik compiled for (e.g. `45` or `462`), not part of the release number.
 2. **Checks the files themselves** if the page source has no version. It opens up to 10 Kendo/Telerik script and CSS files linked from the page and reads the version banner at the top of each. It downloads only the first 4 KB of each file.
 
 ## Requirements

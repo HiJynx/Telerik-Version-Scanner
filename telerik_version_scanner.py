@@ -7,7 +7,7 @@ import argparse
 import datetime
 import re
 import sys
-from urllib.parse import urljoin
+from urllib.parse import unquote_plus, urljoin
 
 try:
     import requests
@@ -31,15 +31,24 @@ PATTERNS = [
     (re.compile(r'Kendo UI\s+v?' + VERSION, re.IGNORECASE), 'Kendo UI banner'),
     # e.g. "Telerik UI for ASP.NET Core v2024.3.806"
     (re.compile(r'Telerik UI for [\w. ]+?\s+v?' + VERSION, re.IGNORECASE), 'Telerik UI banner'),
+    # Telerik UI for ASP.NET AJAX assembly name, e.g. in RadScriptManager script URLs:
+    # "Telerik.Web.UI, Version=2026.3.812.462" (the last part is the .NET build, e.g. 45 or 462)
+    (re.compile(r'Telerik\.Web\.UI,\s*Version=' + VERSION, re.IGNORECASE), 'Telerik.Web.UI assembly'),
+    # Version comment written into the page by Telerik ASP.NET AJAX controls, e.g. <!-- 2026.3.812.462 -->
+    (re.compile(r'<!--\s*(\d{4}\.\d+\.\d+\.\d+)\s*-->'), 'Telerik AJAX version comment'),
 ]
 
 
 def extract_versions(text):
     """Return {version: set of sources} for every Telerik/Kendo version found in text."""
+    # Versions often sit inside URL-encoded query strings (Telerik.Web.UI%2c+Version%3d...),
+    # so search a decoded copy as well
+    texts = [text, unquote_plus(text)] if '%' in text else [text]
     found = {}
     for pattern, source in PATTERNS:
-        for match in pattern.findall(text):
-            found.setdefault(match.strip(), set()).add(source)
+        for t in texts:
+            for match in pattern.findall(t):
+                found.setdefault(match.strip(), set()).add(source)
     return found
 
 
