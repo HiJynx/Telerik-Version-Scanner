@@ -1,0 +1,264 @@
+# Released Telerik UI version numbers. Generated 2026-12-04 by:
+#   python telerik_version_scanner.py --update-releases
+# Sources: https://www.telerik.com/support/whats-new/aspnet-ajax/release-history
+#          https://registry.npmjs.org/@progress/kendo-ui
+# Format: version<TAB>release date<TAB>product
+2026.4.1111	2026-11-11	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2026.3.1015	2026-10-15	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2026.3.812	2026-08-12	Telerik UI for ASP.NET AJAX
+2026.3.811	2026-08-12	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2026.2.708	2026-07-08	Telerik UI for ASP.NET AJAX
+2026.2.520	2026-05-20	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2026.2.519	2026-05-20	Telerik UI for ASP.NET AJAX
+2026.1.421	2026-04-22	Telerik UI for ASP.NET AJAX
+2026.1.415	2026-04-15	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2026.1.325	2026-03-25	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2026.1.225	2026-02-25	Telerik UI for ASP.NET AJAX
+2026.1.212	2026-02-12	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2026.1.211	2026-02-11	Telerik UI for ASP.NET AJAX
+2025.4.1321	2026-01-21	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2025.4.1217	2025-12-17	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2025.4.1210	2025-12-10	Telerik UI for ASP.NET AJAX
+2025.4.1111	2025-11-11	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2025.3.1002	2025-10-02	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2025.3.825	2025-08-25	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2025.3.812	2025-08-12	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2025.2.702	2025-07-02	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2025.2.609	2025-06-08	Telerik UI for ASP.NET AJAX
+2025.2.528	2025-05-27	Telerik UI for ASP.NET AJAX
+2025.2.520	2025-05-20	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2025.1.416	2025-04-29	Telerik UI for ASP.NET AJAX
+2025.1.227	2025-02-27	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2025.1.218	2025-02-17	Telerik UI for ASP.NET AJAX
+2025.1.211	2025-02-10	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2024.4.1114	2024-11-13	Telerik UI for ASP.NET AJAX
+2024.4.1113	2024-11-12	Telerik UI for ASP.NET AJAX
+2024.4.1112	2024-11-13	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2024.3.1015	2024-10-15	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2024.3.806	2024-08-06	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2024.3.805	2024-08-06	Telerik UI for ASP.NET AJAX
+2024.2.514	2024-05-14	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2024.2.513	2024-05-15	Telerik UI for ASP.NET AJAX
+2024.1.319	2024-03-19	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2024.1.131	2024-01-31	Telerik UI for ASP.NET AJAX
+2024.1.130	2024-01-30	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2023.3.1114	2023-11-14	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2023.3.1010	2023-10-10	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2023.2.829	2023-08-29	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2023.2.718	2023-07-18	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2023.2.714	2023-07-19	Telerik UI for ASP.NET AJAX
+2023.2.606	2023-06-06	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2023.1.425	2023-04-25	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2023.1.323	2023-03-23	Telerik UI for ASP.NET AJAX
+2023.1.314	2023-03-14	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2023.1.117	2023-01-17	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2022.3.1109	2022-11-09	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2022.3.913	2022-09-13	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2022.2.802	2022-08-02	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2022.2.622	2022-06-22	Telerik UI for ASP.NET AJAX
+2022.2.621	2022-06-21	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2022.2.511	2022-05-11	Telerik UI for ASP.NET AJAX
+2022.2.510	2022-05-10	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2022.1.412	2022-04-12	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2022.1.302	2022-03-02	Telerik UI for ASP.NET AJAX
+2022.1.301	2022-03-01	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2022.1.119	2022-01-19	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2021.3.1207	2021-12-07	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2021.3.1111	2021-11-11	Telerik UI for ASP.NET AJAX
+2021.3.1109	2021-11-09	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2021.3.914	2021-09-14	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2021.2.616	2021-06-16	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2021.2.511	2021-05-11	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2021.1.330	2021-03-30	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2021.1.225	2021-02-25	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2021.1.224	2021-02-24	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2021.1.119	2021-01-19	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2020.3.1118	2020-11-18	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2020.3.1021	2020-10-21	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2020.3.915	2020-09-15	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2020.2.617	2020-06-17	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2020.2.513	2020-05-13	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2020.2.512	2020-05-12	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2020.1.406	2020-04-06	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2020.1.219	2020-02-19	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2020.1.115	2020-01-15	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2020.1.114	2020-01-14	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.3.1114	2019-11-14	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.3.1113	2019-11-13	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.3.1106	2019-11-06	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.3.1023	2019-10-23	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.3.1016	2019-10-16	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.3.1010	2019-10-10	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.3.927	2019-09-27	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.3.917	2019-09-17	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.910	2019-09-10	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.822	2019-08-22	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.807	2019-08-07	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.801	2019-08-01	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.724	2019-07-24	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.718	2019-07-18	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.710	2019-07-10	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.703	2019-07-03	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.626	2019-06-26	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.619	2019-06-19	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.605	2019-06-05	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.529	2019-05-29	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.517	2019-05-17	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.2.514	2019-05-14	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.424	2019-04-24	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.412	2019-04-12	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.403	2019-04-03	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.327	2019-03-27	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.320	2019-03-20	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.313	2019-03-13	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.307	2019-03-07	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.306	2019-03-06	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.227	2019-02-27	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.220	2019-02-20	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.215	2019-02-20	Telerik UI for ASP.NET AJAX
+2019.1.213	2019-02-13	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.206	2019-02-06	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.130	2019-01-30	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2019.1.115	2019-01-15	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.1219	2018-12-19	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.1212	2018-12-12	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.1205	2018-12-05	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.1129	2018-11-29	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.1122	2018-11-22	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.1114	2018-11-14	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.1107	2018-11-07	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.1024	2018-10-24	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.1017	2018-10-17	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.1003	2018-10-03	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.926	2018-09-26	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.911	2018-09-11	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.3.910	2018-09-12	Telerik UI for ASP.NET AJAX
+2018.2.822	2018-08-22	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.2.806	2018-08-06	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.2.710	2018-07-10	Telerik UI for ASP.NET AJAX
+2018.2.704	2018-07-04	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.2.620	2018-06-20	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.2.613	2018-06-13	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.2.530	2018-05-30	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.2.516	2018-05-16	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.2.515	2018-05-15	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.1.503	2018-05-03	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.1.425	2018-04-25	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.1.411	2018-04-11	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.1.403	2018-04-03	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.1.328	2018-03-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.1.322	2018-03-22	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.1.320	2018-03-20	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.1.312	2018-03-12	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.1.226	2018-02-26	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.1.221	2018-02-21	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2018.1.117	2018-01-17	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.3.1116	2017-11-16	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.3.1026	2017-10-26	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.3.1018	2017-10-18	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.3.913	2017-09-13	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.2.822	2017-08-22	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.2.711	2017-07-11	Telerik UI for ASP.NET AJAX
+2017.2.621	2017-06-21	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.2.504	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.2.503	2017-05-03	Telerik UI for ASP.NET AJAX
+2017.1.411	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.1.330	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.1.321	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.1.307	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.1.228	2017-03-01	Telerik UI for ASP.NET AJAX
+2017.1.223	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.1.216	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.1.213	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2017.1.118	2017-01-18	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.3.1202	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.3.1118	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.3.1103	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.3.1028	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.3.1027	2016-10-27	Telerik UI for ASP.NET AJAX
+2016.3.1018	2016-10-18	Telerik UI for ASP.NET AJAX
+2016.3.1007	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.3.914	2016-09-14	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.3.607	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.2.909	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.2.812	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.2.805	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.2.727	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.2.714	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.2.630	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.2.617	2017-06-28	Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.2.607	2016-06-07	Telerik UI for ASP.NET AJAX; Kendo UI / Telerik UI for ASP.NET MVC & Core
+2016.2.504	2016-05-04	Telerik UI for ASP.NET AJAX
+2016.1.225	2016-02-25	Telerik UI for ASP.NET AJAX
+2016.1.113	2016-01-13	Telerik UI for ASP.NET AJAX
+2015.3.1111	2015-11-11	Telerik UI for ASP.NET AJAX
+2015.3.930	2015-09-30	Telerik UI for ASP.NET AJAX
+2015.2.826	2015-08-26	Telerik UI for ASP.NET AJAX
+2015.2.729	2015-07-29	Telerik UI for ASP.NET AJAX
+2015.2.623	2015-06-24	Telerik UI for ASP.NET AJAX
+2015.2.604	2015-06-04	Telerik UI for ASP.NET AJAX
+2015.1.225	2015-02-25	Telerik UI for ASP.NET AJAX
+2015.1.204	2015-02-04	Telerik UI for ASP.NET AJAX
+2014.3.1024	2014-10-27	Telerik UI for ASP.NET AJAX
+2014.2.724	2014-07-24	Telerik UI for ASP.NET AJAX
+2014.2.618	2014-06-18	Telerik UI for ASP.NET AJAX
+2014.1.403	2014-04-03	Telerik UI for ASP.NET AJAX
+2014.1.225	2014-02-26	Telerik UI for ASP.NET AJAX
+2013.3.1324	2014-01-28	Telerik UI for ASP.NET AJAX
+2013.3.1114	2013-11-14	Telerik UI for ASP.NET AJAX
+2013.3.1015	2013-10-16	Telerik UI for ASP.NET AJAX
+2013.2.717	2013-07-17	Telerik UI for ASP.NET AJAX
+2013.2.611	2013-06-12	Telerik UI for ASP.NET AJAX
+2013.1.417	2013-04-17	Telerik UI for ASP.NET AJAX
+2013.1.403	2013-04-03	Telerik UI for ASP.NET AJAX
+2013.1.220	2013-02-20	Telerik UI for ASP.NET AJAX
+2012.3.1308	2013-01-08	Telerik UI for ASP.NET AJAX
+2012.3.1205	2012-12-05	Telerik UI for ASP.NET AJAX
+2012.3.1016	2012-10-17	Telerik UI for ASP.NET AJAX
+2012.2.912	2012-09-12	Telerik UI for ASP.NET AJAX
+2012.2.724	2012-07-24	Telerik UI for ASP.NET AJAX
+2012.2.607	2012-06-11	Telerik UI for ASP.NET AJAX
+2012.1.411	2012-04-10	Telerik UI for ASP.NET AJAX
+2012.1.215	2012-02-15	Telerik UI for ASP.NET AJAX
+2011.3.1305	2012-01-04	Telerik UI for ASP.NET AJAX
+2011.3.1115	2011-11-16	Telerik UI for ASP.NET AJAX
+2011.2.915	2011-09-15	Telerik UI for ASP.NET AJAX
+2011.2.712	2011-07-13	Telerik UI for ASP.NET AJAX
+2011.1.519	2011-05-19	Telerik UI for ASP.NET AJAX
+2011.1.413	2011-04-13	Telerik UI for ASP.NET AJAX
+2011.1.315	2011-03-16	Telerik UI for ASP.NET AJAX
+2010.3.1317	2011-01-17	Telerik UI for ASP.NET AJAX
+2010.3.1215	2010-12-15	Telerik UI for ASP.NET AJAX
+2010.3.1109	2010-11-10	Telerik UI for ASP.NET AJAX
+2010.2.929	2010-09-29	Telerik UI for ASP.NET AJAX
+2010.2.826	2010-08-26	Telerik UI for ASP.NET AJAX
+2010.2.713	2010-07-13	Telerik UI for ASP.NET AJAX
+2010.1.519	2010-05-19	Telerik UI for ASP.NET AJAX
+2010.1.415	2010-04-15	Telerik UI for ASP.NET AJAX
+2010.1.309	2010-03-09	Telerik UI for ASP.NET AJAX
+2009.3.1314	2010-01-14	Telerik UI for ASP.NET AJAX
+2009.3.1208	2009-12-08	Telerik UI for ASP.NET AJAX
+2009.3.1103	2009-11-03	Telerik UI for ASP.NET AJAX
+2009.2.826	2009-08-26	Telerik UI for ASP.NET AJAX
+2009.2.701	2009-07-01	Telerik UI for ASP.NET AJAX
+2009.1.527	2009-05-27	Telerik UI for ASP.NET AJAX
+2009.1.402	2009-04-02	Telerik UI for ASP.NET AJAX
+2009.1.311	2009-03-11	Telerik UI for ASP.NET AJAX
+2008.3.1314	2009-01-14	Telerik UI for ASP.NET AJAX
+2008.3.1125	2008-11-25	Telerik UI for ASP.NET AJAX
+2008.3.1105	2008-11-05	Telerik UI for ASP.NET AJAX
+2008.2.1001	2008-10-01	Telerik UI for ASP.NET AJAX
+2008.2.826	2008-08-26	Telerik UI for ASP.NET AJAX
+2008.2.723	2008-07-23	Telerik UI for ASP.NET AJAX
+2008.1.619	2008-06-19	Telerik UI for ASP.NET AJAX
+2008.1.515	2008-05-15	Telerik UI for ASP.NET AJAX
+2008.1.415	2008-04-15	Telerik UI for ASP.NET AJAX
+2007.3.1425	2008-02-25	Telerik UI for ASP.NET AJAX
+2007.3.1314	2008-01-15	Telerik UI for ASP.NET AJAX
+2007.3.1218	2007-12-18	Telerik UI for ASP.NET AJAX
+2007.2.1107	2007-11-07	Telerik UI for ASP.NET AJAX
+2007.2.1010	2007-10-10	Telerik UI for ASP.NET AJAX
+2007.2.918	2007-09-18	Telerik UI for ASP.NET AJAX
+2007.1.626	2007-06-27	Telerik UI for ASP.NET AJAX
+2007.1.521	2007-05-22	Telerik UI for ASP.NET AJAX
+2007.1.423	2007-04-23	Telerik UI for ASP.NET AJAX
