@@ -16,6 +16,7 @@ For each URL, the scanner:
 
 ## Requirements
 
+- Linux
 - Python 3.8+
 - `requests` and `beautifulsoup4`
 

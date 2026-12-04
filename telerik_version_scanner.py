@@ -9,8 +9,11 @@ import re
 import sys
 from urllib.parse import urljoin
 
-import requests
-from bs4 import BeautifulSoup
+try:
+    import requests
+    from bs4 import BeautifulSoup
+except ImportError as e:
+    sys.exit(f"❌ Missing dependency ({e.name}). Install with: pip install -r requirements.txt")
 
 USER_AGENT = 'Mozilla/5.0'
 TIMEOUT = 30
@@ -96,14 +99,15 @@ def scan_url(url, verbose=False):
     assets = [a for a in assets if 'kendo' in a.lower() or 'telerik' in a.lower()]
 
     for asset in assets[:MAX_ASSETS]:
-        asset_url = urljoin(response.url, asset)
-        if verbose:
-            print(f"   ↳ {asset_url}")
+        # One bad link (malformed URL, unreachable file) must not spoil the rest of the page
         try:
-            merge(versions, extract_versions(fetch_head_of(asset_url)))
-        except requests.exceptions.RequestException as e:
+            asset_url = urljoin(response.url, asset)
             if verbose:
-                print(f"     could not fetch: {e}")
+                print(f"   ↳ {asset_url}")
+            merge(versions, extract_versions(fetch_head_of(asset_url)))
+        except (requests.exceptions.RequestException, ValueError) as e:
+            if verbose:
+                print(f"     skipped {asset}: {e}")
 
     return versions
 
@@ -132,7 +136,8 @@ Examples:
 
     if args.file:
         try:
-            with open(args.file) as f:
+            # utf-8-sig drops the invisible byte-order mark some editors put at the start of a file
+            with open(args.file, encoding='utf-8-sig') as f:
                 urls = [line.strip() for line in f if line.strip() and not line.lstrip().startswith('#')]
         except OSError as e:
             print(f"❌ Could not read {args.file}: {e}")
@@ -147,6 +152,9 @@ Examples:
     for url in map(normalize, urls):
         try:
             versions = scan_url(url, verbose=args.verbose)
+        except KeyboardInterrupt:
+            print("\n⚠️ Interrupted - reporting the URLs scanned so far")
+            break
         except Exception as e:
             print(f"❌ Error scanning {url}: {e}")
             versions = None
@@ -183,12 +191,23 @@ Examples:
     report = "\n".join(lines) + "\n"
 
     if args.output:
-        with open(args.output, 'w') as f:
-            f.write(report)
-        print(f"\n📄 Results saved to {args.output}")
-    else:
-        print("\n" + report)
+        try:
+            with open(args.output, 'w', encoding='utf-8') as f:
+                f.write(report)
+            print(f"\n📄 Results saved to {args.output}")
+            return
+        except OSError as e:
+            # Don't throw away a finished scan: show the results instead
+            print(f"\n❌ Could not write {args.output}: {e}")
+            print("Showing results here instead:")
+    print("\n" + report)
+    if args.output:
+        sys.exit(1)
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\n⚠️ Interrupted")
+        sys.exit(130)
