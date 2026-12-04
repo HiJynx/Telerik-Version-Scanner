@@ -1,159 +1,194 @@
 #!/usr/bin/env python3
 """
-telerik_version_scanner.py - Automated Telerik UI version detection
+telerik_version_scanner.py - Automated Telerik UI / Kendo UI version detection
 """
 
-import requests
-import re
-from bs4 import BeautifulSoup
 import argparse
+import datetime
+import re
 import sys
+from urllib.parse import urljoin
 
-def extract_versions_from_html(html):
-    """Extract all potential Telerik/Kendo versions from HTML content."""
-    
-    patterns = [
-        # CDN package paths
-        (r'https?://[^/]+(?:kendo|telerik)/(\d{4}\.\d+\.\d+)/', 'CDN path'),
-        # NPM-style @progress/kendo-angular-ui@version
-        (r'@\s*@progress/kendo-.*?\s*@\s*(\S+)', 'Package reference'),
-        # Version in CSS comments or meta tags
-        (r'Kendo UI (\d{4}\.\d+\.\d+)\b', 'CSS/Comment'),
-        (r'Telerik UI for \1 v(\d{4}\.\d+\.\d+)', 'Meta tag'),
-    ]
-    
-    versions = set()
-    for pattern, source in patterns:
-        matches = re.findall(pattern, html, flags=re.IGNORECASE)
-        for match in matches:
-            # Clean up the version string
-            ver = match.strip().strip('"\'')
-            if ver and '.' in ver:  # Must have a dot (e.g., 2024.3.xxx)
-                versions.add(ver)
-    
-    return sorted(versions, reverse=True)
+import requests
+from bs4 import BeautifulSoup
 
-def scan_url(url):
-    """Scan a URL for Telerik UI version information."""
-    
-    print(f"\n{'='*60}")
-    print(f"Scanning: {url}")
-    print('='*60)
-    
-    try:
-        response = requests.get(
-            url, 
-            headers={'User-Agent': 'Mozilla/5.0'},  # Normal browser UA
-            timeout=30,
-            allow_redirects=True
-        )
+USER_AGENT = 'Mozilla/5.0'
+TIMEOUT = 30
+MAX_ASSETS = 10          # Kendo/Telerik script and CSS files fetched per page
+ASSET_BYTES = 4096       # Version banners sit at the top of the file
+
+VERSION = r'(\d{4}\.\d+\.\d+(?:\.\d+)?)'
+
+PATTERNS = [
+    # Asset paths, e.g. https://kendo.cdn.telerik.com/2024.3.806/js/kendo.all.min.js
+    (re.compile(r'(?:kendo|telerik)[^"\'\s<>]*?/' + VERSION + r'/', re.IGNORECASE), 'Asset path'),
+    # NPM-style package references, e.g. @progress/kendo-ui@2024.3.806
+    (re.compile(r'@progress/kendo-[\w-]+@\^?~?(\d+\.\d+\.\d+)', re.IGNORECASE), 'Package reference'),
+    # File banners and comments, e.g. /** Kendo UI v2024.3.806 ... */
+    (re.compile(r'Kendo UI\s+v?' + VERSION, re.IGNORECASE), 'Kendo UI banner'),
+    # e.g. "Telerik UI for ASP.NET Core v2024.3.806"
+    (re.compile(r'Telerik UI for [\w. ]+?\s+v?' + VERSION, re.IGNORECASE), 'Telerik UI banner'),
+]
+
+
+def extract_versions(text):
+    """Return {version: set of sources} for every Telerik/Kendo version found in text."""
+    found = {}
+    for pattern, source in PATTERNS:
+        for match in pattern.findall(text):
+            found.setdefault(match.strip(), set()).add(source)
+    return found
+
+
+def merge(into, found):
+    for version, sources in found.items():
+        into.setdefault(version, set()).update(sources)
+
+
+def version_key(version):
+    return tuple(int(part) for part in version.split('.'))
+
+
+def fetch(url, stream=False):
+    return requests.get(
+        url,
+        headers={'User-Agent': USER_AGENT},
+        timeout=TIMEOUT,
+        allow_redirects=True,
+        stream=stream,
+    )
+
+
+def fetch_head_of(url):
+    """Fetch only the first few KB of a file, where version banners live."""
+    with fetch(url, stream=True) as response:
         if not response.ok:
-            print(f"❌ HTTP {response.status_code} - Page may be blocked")
-            return None
-        
-        html = response.text
-        
+            return ''
+        chunk = next(response.iter_content(ASSET_BYTES), b'')
+        return chunk.decode(response.encoding or 'utf-8', errors='replace')
+
+
+def scan_url(url, verbose=False):
+    """Scan a URL and return {version: set of sources}, or None if the page could not be fetched."""
+    print(f"\n{'=' * 60}")
+    print(f"Scanning: {url}")
+    print('=' * 60)
+
+    try:
+        response = fetch(url)
     except requests.exceptions.RequestException as e:
         print(f"❌ Request failed: {e}")
         return None
-    
-    # Parse with BeautifulSoup for better HTML understanding
-    soup = BeautifulSoup(html, 'html.parser')
-    
-    # Method 1: Search entire HTML for patterns
-    versions = extract_versions_from_html(html)
-    
-    if not versions:
-        print("⚠️ No versions found. Trying targeted search...")
-        
-        # Method 2: Look at script tags specifically
-        scripts = soup.find_all('script')
-        for i, script in enumerate(scripts[:10]):  # Check first 10 scripts
-            src = script.get('src', '')
-            if 'kendo' in src.lower() or 'telerik' in src.lower():
-                version = extract_versions_from_html(script.text)
-                if version:
-                    versions.update(version)
-        
-        # Method 3: Look at CSS links
-        css_links = soup.find_all('link', href=True)
-        for link in css_links[:10]:
-            href = link.get('href', '')
-            if 'kendo' in href.lower() or 'telerik' in href.lower():
-                version = extract_versions_from_html(href)
-                if version:
-                    versions.update(version)
-    
-    return list(versions)
+    if not response.ok:
+        print(f"❌ HTTP {response.status_code} - page may be blocked or missing")
+        return None
+
+    # Method 1: search the whole page, including inline scripts and asset URLs
+    versions = extract_versions(response.text)
+    if versions:
+        return versions
+
+    # Method 2: open the Kendo/Telerik script and CSS files themselves and read their banners
+    print("⚠️ No versions in page source. Checking Kendo/Telerik script and CSS files...")
+    soup = BeautifulSoup(response.text, 'html.parser')
+    assets = [tag.get('src') for tag in soup.find_all('script', src=True)]
+    assets += [tag.get('href') for tag in soup.find_all('link', href=True)]
+    assets = [a for a in assets if 'kendo' in a.lower() or 'telerik' in a.lower()]
+
+    for asset in assets[:MAX_ASSETS]:
+        asset_url = urljoin(response.url, asset)
+        if verbose:
+            print(f"   ↳ {asset_url}")
+        try:
+            merge(versions, extract_versions(fetch_head_of(asset_url)))
+        except requests.exceptions.RequestException as e:
+            if verbose:
+                print(f"     could not fetch: {e}")
+
+    return versions
+
+
+def normalize(url):
+    return url if re.match(r'^https?://', url, re.IGNORECASE) else 'https://' + url
+
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Automated Telerik UI version scanner',
+        description='Automated Telerik UI / Kendo UI version scanner',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
   python telerik_version_scanner.py https://example.com
-  python telerik_version_scanner.py -l list.txt  # Scan multiple URLs from file
-        """
+  python telerik_version_scanner.py -f urls.txt             # Scan multiple URLs from a file
+  python telerik_version_scanner.py -f urls.txt -o out.txt  # Save results to a file
+        """,
     )
-    
-    parser.add_argument('url', nargs='?', default=None, help='URL to scan')
-    parser.add_argument('-f', '--file', type=str, help='File with URLs (one per line)')
-    parser.add_argument('-o', '--output', type=str, help='Output file for results')
-    parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
-    
+    parser.add_argument('url', nargs='?', help='URL to scan')
+    parser.add_argument('-f', '--file', help='File with URLs (one per line, # for comments)')
+    parser.add_argument('-o', '--output', help='Output file for results')
+    parser.add_argument('-v', '--verbose', action='store_true',
+                        help='Show where each version was found and which files were checked')
     args = parser.parse_args()
-    
-    if not args.url and not args.file:
-        parser.print_help()
-        sys.exit(1)
-    
-    # Determine URLs to scan
+
     if args.file:
-        with open(args.file, 'r') as f:
-            urls = [line.strip() for line in f if line.strip()]
+        try:
+            with open(args.file) as f:
+                urls = [line.strip() for line in f if line.strip() and not line.lstrip().startswith('#')]
+        except OSError as e:
+            print(f"❌ Could not read {args.file}: {e}")
+            sys.exit(1)
     elif args.url:
         urls = [args.url]
     else:
-        print("❌ Please provide a URL or file")
+        parser.print_help()
         sys.exit(1)
-    
-    # Scan each URL
+
     results = []
-    for i, url in enumerate(urls, 1):
+    for url in map(normalize, urls):
         try:
-            versions = scan_url(url)
-            if versions:
-                result = {
-                    'url': url,
-                    'versions': versions,
-                    'timestamp': __import__('datetime').datetime.now().isoformat()
-                }
-                results.append(result)
-                print(f"✅ Found: {' | '.join(versions)}")
-            else:
-                print(f"⚠️ No versions found on {url}")
+            versions = scan_url(url, verbose=args.verbose)
         except Exception as e:
             print(f"❌ Error scanning {url}: {e}")
-    
-    # Output results
+            versions = None
+
+        if versions is None:
+            status = 'Error'
+        elif versions:
+            status = 'Found'
+            print(f"✅ Found: {' | '.join(sorted(versions, key=version_key, reverse=True))}")
+            if args.verbose:
+                for version in sorted(versions, key=version_key, reverse=True):
+                    print(f"   {version}: {', '.join(sorted(versions[version]))}")
+        else:
+            status = 'Not found'
+            print(f"⚠️ No versions found on {url}")
+
+        results.append({
+            'url': url,
+            'status': status,
+            'versions': sorted(versions or {}, key=version_key, reverse=True),
+            'timestamp': datetime.datetime.now().isoformat(timespec='seconds'),
+        })
+
+    lines = ["Telerik UI Version Scan Results", "=" * 60]
+    for result in results:
+        lines += [
+            "",
+            f"URL: {result['url']}",
+            f"Status: {result['status']}",
+            f"Versions: {' | '.join(result['versions']) or 'None'}",
+            f"Scan Time: {result['timestamp']}",
+        ]
+    lines += ["", "=" * 60]
+    report = "\n".join(lines) + "\n"
+
     if args.output:
         with open(args.output, 'w') as f:
-            f.write("Telerik UI Version Scan Results\n")
-            f.write("=" * 60 + "\n")
-            for result in results:
-                f.write(f"\nURL: {result['url']}\n")
-                f.write(f"Versions: {' | '.join(result['versions']) if result['versions'] else 'None'}\n")
-                f.write(f"Scan Time: {result['timestamp']}\n")
-            f.write("\n" + "=" * 60 + "\n")
+            f.write(report)
+        print(f"\n📄 Results saved to {args.output}")
     else:
-        for result in results:
-            print(f"\n{'='*60}")
-            print(f"URL: {result['url']}")
-            if result['versions']:
-                print(f"Versions found: {' | '.join(result['versions'])}")
-            else:
-                print("No versions detected")
+        print("\n" + report)
+
 
 if __name__ == '__main__':
     main()
