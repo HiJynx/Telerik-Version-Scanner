@@ -93,3 +93,7 @@ Each URL gets one of three statuses:
 ## Responsible use
 
 Only scan sites you own or have permission to test.
+
+## License
+
+Released under the [MIT License](LICENSE).
