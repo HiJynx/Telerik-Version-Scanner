@@ -51,6 +51,13 @@ Save the results to a file:
 python telerik_version_scanner.py -f urls.txt -o results.txt
 ```
 
+Wait between requests, so the scan is gentler on the server and less likely to be rate-limited:
+
+```bash
+python telerik_version_scanner.py -f urls.txt --jitter 2           # 2 seconds every time
+python telerik_version_scanner.py -f urls.txt --random-jitter 1-5  # a random 1 to 5 seconds each time
+```
+
 If a URL has no `http://` or `https://`, the scanner adds `https://`.
 
 ### Options
@@ -61,6 +68,8 @@ If a URL has no `http://` or `https://`, the scanner adds `https://`.
 | `-f`, `--file` | File of URLs to scan, one per line |
 | `-o`, `--output` | Write the results to this file instead of the screen |
 | `-v`, `--verbose` | Show where each version was found and which files were checked |
+| `--jitter SECONDS` | Wait this many seconds before each request after the first (pages and the script/CSS files checked) |
+| `--random-jitter MIN-MAX` | Wait a random time between `MIN` and `MAX` seconds before each request after the first, e.g. `1-5` or `0.5-2`. A single number `N` means `0-N`. Can't be combined with `--jitter` |
 | `--update-releases` | Download the latest list of Telerik release numbers into `telerik_releases.txt` |
 
 ### Example output

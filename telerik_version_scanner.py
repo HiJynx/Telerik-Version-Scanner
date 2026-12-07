@@ -6,8 +6,10 @@ telerik_version_scanner.py - Automated Telerik UI / Kendo UI version detection
 import argparse
 import datetime
 import os
+import random
 import re
 import sys
+import time
 from urllib.parse import unquote_plus, urljoin
 
 try:
@@ -86,7 +88,67 @@ def version_key(version):
     return tuple(int(part) for part in version.split('.'))
 
 
+# ---------------------------------------------------------------------------
+# Jitter: a pause before each request, so scans don't hammer a server
+# ---------------------------------------------------------------------------
+
+_jitter = (0.0, 0.0)      # (min, max) seconds to wait before each request after the first
+_jitter_verbose = False
+_requests_made = 0
+
+
+def parse_seconds(value):
+    """argparse type: a number of seconds, zero or more."""
+    try:
+        seconds = float(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"'{value}' is not a number of seconds")
+    if seconds < 0 or seconds != seconds or seconds == float('inf'):
+        raise argparse.ArgumentTypeError(f"'{value}' must be zero or more seconds")
+    return seconds
+
+
+def parse_jitter_range(value):
+    """argparse type: 'MIN-MAX' seconds, e.g. '1-5' or '0.5-2'. A single number N means 0-N."""
+    parts = value.split('-')
+    if len(parts) == 1:
+        low, high = 0.0, parse_seconds(parts[0])
+    elif len(parts) == 2:
+        low, high = parse_seconds(parts[0]), parse_seconds(parts[1])
+    else:
+        raise argparse.ArgumentTypeError(f"'{value}' is not a range like 1-5")
+    if low > high:
+        raise argparse.ArgumentTypeError(f"'{value}': the minimum is larger than the maximum")
+    return low, high
+
+
+def set_jitter(seconds=0.0, random_range=None, verbose=False):
+    """Wait a fixed number of seconds, or a random time in random_range=(min, max), between requests."""
+    global _jitter, _jitter_verbose
+    _jitter = random_range if random_range else (seconds, seconds)
+    _jitter_verbose = verbose
+
+
+def jitter():
+    """Return the fixed jitter, or a random one in the configured range, in seconds."""
+    low, high = _jitter
+    return low if low == high else random.uniform(low, high)
+
+
+def wait_jitter():
+    """Sleep for the jitter before every request except the first."""
+    global _requests_made
+    if _requests_made:
+        delay = jitter()
+        if delay > 0:
+            if _jitter_verbose:
+                print(f"   ⏳ waiting {delay:.2f}s")
+            time.sleep(delay)
+    _requests_made += 1
+
+
 def fetch(url, stream=False):
+    wait_jitter()
     return requests.get(
         url,
         headers={'User-Agent': USER_AGENT},
@@ -277,6 +339,8 @@ Examples:
   python telerik_version_scanner.py https://example.com
   python telerik_version_scanner.py -f urls.txt             # Scan multiple URLs from a file
   python telerik_version_scanner.py -f urls.txt -o out.txt  # Save results to a file
+  python telerik_version_scanner.py -f urls.txt --jitter 2  # Wait 2 seconds between requests
+  python telerik_version_scanner.py -f urls.txt --random-jitter 1-5  # Wait 1-5 seconds at random
   python telerik_version_scanner.py --update-releases       # Refresh the list of Telerik releases
         """,
     )
@@ -287,7 +351,13 @@ Examples:
                         help='Show where each version was found and which files were checked')
     parser.add_argument('--update-releases', action='store_true',
                         help=f'Download the latest list of Telerik release numbers into {os.path.basename(RELEASES_FILE)}')
+    pacing = parser.add_mutually_exclusive_group()
+    pacing.add_argument('--jitter', type=parse_seconds, default=0.0, metavar='SECONDS',
+                        help='Wait this many seconds between requests')
+    pacing.add_argument('--random-jitter', type=parse_jitter_range, metavar='MIN-MAX',
+                        help='Wait a random time between MIN and MAX seconds between requests, e.g. 1-5')
     args = parser.parse_args()
+    set_jitter(args.jitter, args.random_jitter, verbose=args.verbose)
 
     if args.update_releases:
         updated = update_releases()
